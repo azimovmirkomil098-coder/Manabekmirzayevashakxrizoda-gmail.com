@@ -56,8 +56,6 @@ create table if not exists paym(id integer primary key autoincrement, token text
 create table if not exists cfg(token text, key text, value text, primary key(token, key));
 create table if not exists usage(token text, uid integer, day text, n integer default 0,
     primary key(token, uid, day));
-create table if not exists ai_history(token text, uid integer, messages text, updated_at integer,
-    primary key(token, uid));
 create table if not exists quiz_cat(id integer primary key autoincrement, token text,
     name text, minutes integer default 0);
 create table if not exists quiz_q(id integer primary key autoincrement, token text,
@@ -288,8 +286,7 @@ TEMPLATES = {
               "welcome": "🎞 Video yaratuvchi botga xush kelibsiz!\nRasm yoki matndan qisqa video yarating.",
               "buttons": [("b_make", "🖼 Rasmdan video"), ("b_text", "📝 Matndan video"),
                           ("b_buy", "💳 Hisob / Paketlar"), ("b_help", "❓ Yordam"), ("b_contact", "☎️ Aloqa")]},
-               "buttons": [("b_chat", "💬 Suhbat"), ("b_clear", "🧹 Yangi suhbat"), ("b_buy", "💳 Hisob / Paketlar"),
-                           ("b_help", "❓ Yordam"), ("b_contact", "☎️ Aloqa")]},
+}
 
 BASE_LABELS = {"welcome": "👋 Salomlashuv matni", "contact": "☎️ Aloqa (@username)", "help": "❓ Yordam matni",
                "done": "✅ Buyurtma bajarildi matni"}
@@ -318,7 +315,7 @@ def get_design(token):
     except Exception:
         saved = {}
     tpl = r["template"]
-    for i, k in enumerate(LEGACY_BTN.get(tpl, [])):  # eski btn1..btn3 ni yangi kalitlarga oʻtkazish
+    for i, k in enumerate(LEGACY_BTN.get(tpl, [])):
         if f"btn{i + 1}" in saved and k not in saved:
             saved[k] = saved[f"btn{i + 1}"]
     return {**default_design(tpl), **saved}
@@ -361,7 +358,6 @@ def seed(token, tpl):
     elif tpl == "video":
         _ins(token, "vpack", "5 ta video", 10000, 0, "5")
         _ins(token, "vpack", "20 ta video", 30000, 0, "20")
-        _ins(token, "aipack", "200 ta savol", 30000, 0, "200")
     elif tpl == "test":
         cid = sql("insert into quiz_cat(token,name,minutes) values(?,?,?)", (token, "Umumiy bilim (namuna)", 10)).lastrowid
         for q, opts, a in [("Oʻzbekiston poytaxti qaysi shahar?", ["Samarqand", "Toshkent", "Buxoro", "Xiva"], 1),
@@ -372,7 +368,7 @@ def seed(token, tpl):
 
 
 # ============================================================ ISHLAYOTGAN BOTLAR
-RUNNING: dict[str, Bot] = {}  # token -> Bot (faqat hozir polling qilayotganlar)
+RUNNING: dict[str, Bot] = {}
 
 
 # ============================================================ CTX (bitta bola bot kontekst)
@@ -381,10 +377,10 @@ class Ctx:
         b = one("select * from bots where token=?", (token,))
         self.token, self.tpl, self.username = token, b["template"], b["username"]
         self.actions, self.sections, self.sec = {}, [], {}
-        self.fallback = None      # async fn(m, state) — oddiy matn uchun
-        self.deeplink = None      # async fn(m, arg)
-        self.stats_extra = None   # fn() -> str
-        self.settings = []        # [(key, label, default, "int"|"text")]
+        self.fallback = None
+        self.deeplink = None
+        self.stats_extra = None
+        self.settings = []
 
     @property
     def owner(self):
@@ -446,7 +442,6 @@ def spend(token, uid, free_default="2") -> bool:
         sql("update cusers set credits=credits-1 where token=? and uid=?", (token, uid))
         return True
     return False
-
 
 
 init_db()
