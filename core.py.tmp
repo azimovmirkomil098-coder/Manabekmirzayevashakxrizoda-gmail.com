@@ -1,0 +1,4 @@
+    "video": {"name": "🎞 Video yaratuvchi bot",
+               "welcome": "🎞 Video yaratuvchi botga xush kelibsiz!\nRasm yoki matndan qisqa video yarating.",
+               "buttons": [("b_make", "🖼 Rasmdan video"), ("b_text", "📝 Matndan video"),
+                           ("b_buy", "💳 Hisob / Paketlar"), ("b_help", "❓ Yordam"), ("b_contact", "☎️ Aloqa")]} 
