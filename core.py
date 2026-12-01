@@ -290,7 +290,7 @@ TEMPLATES = {
                           ("b_buy", "💳 Hisob / Paketlar"), ("b_help", "❓ Yordam"), ("b_contact", "☎️ Aloqa")]},
                "buttons": [("b_chat", "💬 Suhbat"), ("b_clear", "🧹 Yangi suhbat"), ("b_buy", "💳 Hisob / Paketlar"),
                            ("b_help", "❓ Yordam"), ("b_contact", "☎️ Aloqa")]},
-}
+
 BASE_LABELS = {"welcome": "👋 Salomlashuv matni", "contact": "☎️ Aloqa (@username)", "help": "❓ Yordam matni",
                "done": "✅ Buyurtma bajarildi matni"}
 LEGACY_BTN = {"smm": ["b_serv", "b_orders", "b_contact"], "stars": ["b_stars", "b_prem", "b_contact"],
