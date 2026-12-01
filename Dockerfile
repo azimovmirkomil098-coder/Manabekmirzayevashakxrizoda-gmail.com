@@ -14,4 +14,4 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 EXPOSE 10000
-CMD ["python", "botforge_bot.py"]
+CMD ["python", "render_boot.py"]
