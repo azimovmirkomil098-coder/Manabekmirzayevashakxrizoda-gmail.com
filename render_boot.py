@@ -1,4 +1,4 @@
-"""Render boot helper: removes orphaned AI template text, validates Python, then starts the bot."""
+"""Render boot helper: remove orphaned AI template text, validate Python, then start the bot."""
 from pathlib import Path
 import os
 import py_compile
@@ -8,14 +8,13 @@ root = Path(__file__).resolve().parent
 core = root / "core.py"
 text = core.read_text(encoding="utf-8")
 
-# Remove the orphaned AI button block left after the video template.
-marker = '               "buttons": [("b_chat",'
-if marker in text:
-    start = text.index(marker)
-    end = text.find("\n\nBASE_LABELS", start)
-    if end != -1:
-        core.write_text(text[:start] + text[end:], encoding="utf-8")
+orphan = '''               "buttons": [("b_chat", "💬 Suhbat"), ("b_clear", "🧹 Yangi suhbat"), ("b_buy", "💳 Hisob / Paketlar"),
+                            ("b_help", "❓ Yordam"), ("b_contact", "☎️ Aloqa")]},
+'''
+text = text.replace(orphan, "")
+core.write_text(text, encoding="utf-8")
 
+# Compile every application module before starting Telegram polling.
 for path in root.glob("*.py"):
     py_compile.compile(str(path), doraise=True)
 
