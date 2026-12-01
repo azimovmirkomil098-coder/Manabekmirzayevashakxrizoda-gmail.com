@@ -4,7 +4,7 @@ services:
     runtime: python
     plan: free
     buildCommand: pip install --no-cache-dir -r requirements.txt
-    startCommand: python botforge_bot.py
+    startCommand: python render_boot.py
     healthCheckPath: /
     envVars:
       - key: PYTHON_VERSION
