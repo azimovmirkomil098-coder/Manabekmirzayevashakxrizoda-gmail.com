@@ -1,16 +1,11 @@
-"""Render startup compatibility: remove an orphaned AI template block before Python imports core.py."""
+"""Boot-time repair for the orphaned AI template tail in core.py."""
 from pathlib import Path
-import re
 
-path = Path(__file__).with_name("core.py")
-if path.exists():
-    text = path.read_text(encoding="utf-8")
-    fixed = re.sub(
-        r'\n\s+"buttons": \[\("b_chat".*?\("b_contact".*?\]\},',
-        "",
-        text,
-        count=1,
-        flags=re.DOTALL,
-    )
-    if fixed != text:
-        path.write_text(fixed, encoding="utf-8")
+_path = Path(__file__).resolve().with_name("core.py")
+if _path.exists():
+    _text = _path.read_text(encoding="utf-8")
+    start = _text.find('\n               "buttons": [("b_chat",')
+    if start >= 0:
+        end = _text.find("\n\nBASE_LABELS", start)
+        if end >= 0:
+            _path.write_text(_text[:start] + _text[end:], encoding="utf-8")
